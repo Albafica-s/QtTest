@@ -1,0 +1,99 @@
+QMainWindow {
+    background-color: #f5f5f5;
+}
+
+QMenuBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dcdcdc;
+}
+
+QMenuBar::item {
+    padding: 4px 10px;
+    background: transparent;
+}
+
+QMenuBar::item:selected {
+    background: #e8f0fe;
+}
+
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+}
+
+QMenu::item {
+    padding: 5px 26px 5px 22px;
+}
+
+QMenu::item:selected {
+    background: #e8f0fe;
+}
+
+QMenu::item:disabled {
+    color: #9a9a9a;
+}
+
+QToolBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dcdcdc;
+    spacing: 2px;
+    padding: 3px;
+}
+
+QToolBar QToolButton {
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+QToolBar QToolButton:hover {
+    background: #e8f0fe;
+}
+
+QToolBar QToolButton:checked {
+    background: #d2e3fc;
+}
+
+QToolBar QToolButton:disabled {
+    color: #9a9a9a;
+}
+
+QPlainTextEdit {
+    background-color: #ffffff;
+    color: #202124;
+    border: 1px solid #dcdcdc;
+    selection-background-color: #cfe3ff;
+    selection-color: #202124;
+    font-family: Consolas, "Microsoft YaHei", monospace;
+    font-size: 11pt;
+}
+
+QStatusBar {
+    background-color: #ffffff;
+    border-top: 1px solid #dcdcdc;
+}
+
+QStatusBar QLabel {
+    color: #5f6368;
+    padding-right: 8px;
+}
+
+QDialog {
+    background-color: #ffffff;
+}
+
+QCheckBox {
+    spacing: 6px;
+}
+
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #9aa0a6;
+    border-radius: 3px;
+    background: #ffffff;
+}
+
+QCheckBox::indicator:checked {
+    background: #1a73e8;
+    border-color: #1a73e8;
+}
