@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | 实验一 | [Calculator/](Calculator/) | 带键盘事件的计算器 |
 | 实验二 | [TextEditor/](TextEditor/) | 简单文本编辑器 |
+| 实验三 | [HospitalSystem/](HospitalSystem/) | QtSQL 数据库与 View/Model 的医院诊疗系统 |
 
 ## 实验一：带键盘事件的计算器
 
@@ -133,3 +134,71 @@ ctest --output-on-failure
 | `Ctrl+X` / `Ctrl+C` / `Ctrl+V` / `Ctrl+A` | 剪切 / 复制 / 粘贴 / 全选 |
 | `Ctrl+F` / `Ctrl+H` | 查找 / 替换 |
 | `Ctrl+=` / `Ctrl+-` | 增大 / 减小字号 |
+
+## 实验三：医院诊疗系统用户信息管理
+
+基于 Qt SQL（SQLite）+ QStackedWidget + QSqlTableModel 的小型诊疗系统：
+登录后在欢迎页进入患者管理，完成列表、查询、添加、修改、删除，表格中的性别列由自定义代理显示和编辑。
+
+![医院诊疗系统主界面](docs/screenshots/lab3/04-patient-list.png)
+
+### 功能
+
+- 登录校验：用户名密码错误时给出提示，数据库未连接时禁用登录
+- 患者管理：列表、按姓名/身份证号/手机号模糊查询、无结果提示
+- 新增 / 修改：表单校验（必填项、身份证格式、手机号格式、重复身份证号）
+- 删除：二次确认，删除后表格自动刷新
+- 自定义代理：性别列显示为“男/女”，双击可用下拉框修改并立即写回数据库
+- 界面任意位置显示开发者学号与姓名（状态栏右侧）
+- 数据库连接失败、查询无结果都有明确提示
+
+### 目录结构
+
+```
+HospitalSystem/
+├── CMakeLists.txt
+├── main.cpp                程序入口
+├── appinfo.h               开发者学号、姓名常量
+├── database.h/.cpp         数据库连接、建表与初始数据
+├── patientrepository.h/.cpp  数据访问层（QSqlQuery 增删改查、字段校验）
+├── patientmodel.h/.cpp     QSqlTableModel 子类（表格数据与查询过滤）
+├── sexdelegate.h/.cpp      性别列的自定义代理
+├── loginpage.h/.cpp        登录页
+├── homepage.h/.cpp         欢迎页（三个功能入口）
+├── patientpage.h/.cpp      患者管理页
+├── patientdialog.h/.cpp    添加/修改对话框
+├── mainwindow.h/.cpp       页面切换与状态栏
+├── theme.h/.cpp            统一浅色调色板
+├── style.qss               界面样式表
+├── data/hospital.db        示例数据库（程序首次运行也会自动创建）
+├── tests/tst_hospital.cpp  QtTest 单元测试
+└── tools/capture_screenshots.cpp  报告截图生成工具
+```
+
+### 构建与运行
+
+用 Qt Creator 打开 `HospitalSystem/CMakeLists.txt`，选择 Qt 6.9.2 MinGW 套件构建运行。
+
+```bash
+cmake -S HospitalSystem -B build/hospital -G Ninja       -DCMAKE_PREFIX_PATH=D:/Qt/6.9.2/mingw_64       -DCMAKE_CXX_COMPILER=D:/Qt/Tools/mingw1310_64/bin/g++.exe
+cmake --build build/hospital
+./build/hospital/HospitalSystem.exe
+```
+
+首次运行会在程序目录下生成 `hospital.db` 并写入初始数据，默认账号 `admin`，密码 `123456`。
+
+### 测试
+
+```bash
+cd build/hospital
+ctest --output-on-failure
+```
+
+### 数据库表
+
+| 表 | 说明 |
+| --- | --- |
+| `User` | 登录用户（ID、全名、用户名、密码） |
+| `Patient` | 患者信息（编号、身份证、姓名、性别、出生日期、身高、体重、手机号、年龄、建档时间） |
+| `Department` / `Doctor` | 科室与医生（选做功能，本次仅建表） |
+| `History` | 操作日志（选做功能，本次仅建表） |
