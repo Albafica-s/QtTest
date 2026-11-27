@@ -1,0 +1,77 @@
+QMainWindow {
+    background-color: #f5f6f7;
+}
+
+QLabel {
+    color: #202124;
+}
+
+QLineEdit, QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #c4c7cc;
+    border-radius: 4px;
+    padding: 4px 6px;
+    min-height: 20px;
+    color: #202124;
+}
+
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus,
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #1a73e8;
+}
+
+QPushButton {
+    background-color: #ffffff;
+    border: 1px solid #c4c7cc;
+    border-radius: 4px;
+    padding: 5px 16px;
+    min-height: 22px;
+    color: #202124;
+}
+
+QPushButton:hover {
+    background-color: #eef3fd;
+    border-color: #1a73e8;
+}
+
+QPushButton:pressed {
+    background-color: #d2e3fc;
+}
+
+QPushButton:disabled {
+    color: #9aa0a6;
+    background-color: #f1f3f4;
+}
+
+QPushButton#departmentButton, QPushButton#doctorButton, QPushButton#patientButton {
+    min-width: 160px;
+    min-height: 100px;
+    font-size: 13pt;
+}
+
+QTableView {
+    background-color: #ffffff;
+    alternate-background-color: #f8f9fa;
+    border: 1px solid #dcdcdc;
+    gridline-color: #ececec;
+    selection-background-color: #d2e3fc;
+    selection-color: #202124;
+}
+
+QHeaderView::section {
+    background-color: #f1f3f4;
+    color: #3c4043;
+    border: none;
+    border-bottom: 1px solid #dcdcdc;
+    padding: 6px;
+}
+
+QStatusBar {
+    background-color: #ffffff;
+    border-top: 1px solid #dcdcdc;
+}
+
+QStatusBar QLabel {
+    color: #5f6368;
+    padding: 0 6px;
+}
