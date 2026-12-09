@@ -1,0 +1,2 @@
+qt_add_executable(capture_screenshots capture_screenshots.cpp)
+target_link_libraries(capture_screenshots PRIVATE chatserver_core chatclient_core chatcommon)
