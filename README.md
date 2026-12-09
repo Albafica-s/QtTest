@@ -5,6 +5,7 @@
 | 实验一 | [Calculator/](Calculator/) | 带键盘事件的计算器 |
 | 实验二 | [TextEditor/](TextEditor/) | 简单文本编辑器 |
 | 实验三 | [HospitalSystem/](HospitalSystem/) | QtSQL 数据库与 View/Model 的医院诊疗系统 |
+| 实验四 | [ChatRoom/](ChatRoom/) | 多线程多用户聊天室（客户端/服务器） |
 
 ## 实验一：带键盘事件的计算器
 
@@ -202,3 +203,75 @@ ctest --output-on-failure
 | `Patient` | 患者信息（编号、身份证、姓名、性别、出生日期、身高、体重、手机号、年龄、建档时间） |
 | `Department` / `Doctor` | 科室与医生（选做功能，本次仅建表） |
 | `History` | 操作日志（选做功能，本次仅建表） |
+
+## 实验四：多线程多用户聊天室
+
+CMake subdirs 工程，分为 `chatcommon`（JSON 协议）、`chatserver`、`chatclient` 三部分。
+服务器用 QThreadPool 为每个连接分配工作线程，客户端与服务器之间按行传输 JSON 消息。
+
+![聊天室客户端](docs/screenshots/lab4/02-client-chat.png)
+
+### 功能
+
+- 客户端登录（昵称唯一），登录失败有明确提示
+- 广播消息：所有在线客户端都能收到，发送者自己也看到
+- 私聊：在“发送给”下拉框选择用户，消息由服务器中转，只有目标能看到
+- 在线用户列表实时同步：有人加入、退出时所有客户端都会刷新
+- 服务器端线程池：每个连接一个工作线程，连接之间互不阻塞
+- 服务器日志：连接、登录、JSON 原文、广播目标、私聊路由都有记录
+- 服务器启停、客户端断开、连接失败都有提示
+
+### 目录结构
+
+```
+ChatRoom/
+├── CMakeLists.txt              subdirs 顶层工程
+├── chatcommon/                 客户端与服务器共用的 JSON 协议、界面主题
+│   ├── chatprotocol.h/.cpp
+│   └── theme.h/.cpp
+├── chatserver/
+│   ├── chatserver.h/.cpp       QTcpServer 子类：登录、广播、私聊路由
+│   ├── clientsession.h/.cpp    每个连接的会话与线程池任务
+│   ├── serverwindow.h/.cpp     服务器界面与日志
+│   └── main.cpp
+├── chatclient/
+│   ├── chatclient.h/.cpp       客户端网络层
+│   ├── clientwindow.h/.cpp     登录页 + 聊天页
+│   ├── appinfo.h               开发者学号、姓名（显示在标题栏）
+│   └── main.cpp
+├── tests/tst_chat.cpp          协议与多客户端集成测试
+└── tools/capture_screenshots.cpp  报告截图生成工具
+```
+
+### 构建与运行
+
+```bash
+cmake -S ChatRoom -B build/chatroom -G Ninja \
+      -DCMAKE_PREFIX_PATH=D:/Qt/6.9.2/mingw_64 \
+      -DCMAKE_CXX_COMPILER=D:/Qt/Tools/mingw1310_64/bin/g++.exe
+cmake --build build/chatroom
+```
+
+先运行 `ChatServer.exe`，点“启动服务器”（默认端口 8888）；再运行多个 `ChatClient.exe`，
+服务器地址填 `127.0.0.1`，输入不同昵称登录即可互相聊天。
+
+### 消息协议
+
+每条消息是一个 JSON 对象，以换行符结尾：
+
+| type | 字段 | 说明 |
+| --- | --- | --- |
+| `login` | `text` | 客户端请求登录，`text` 为昵称 |
+| `loginResult` | `ok`、`reason`、`users` | 服务器返回登录结果与在线用户 |
+| `newUser` / `quit` | `username` | 有用户加入 / 退出 |
+| `userList` | `users` | 当前在线用户列表 |
+| `message` | `sender`、`text` | 广播消息 |
+| `private` | `sender`、`to`、`text` | 私聊消息 |
+| `system` / `error` | `text` | 系统提示 |
+
+### 测试
+
+```bash
+cd build/chatroom
+ctest --output-on-failure
+```
